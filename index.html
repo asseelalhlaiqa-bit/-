@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>براءة </title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEPNET - الرئيسية</title>
+    <!-- استدعاء أيقونات FontAwesome لمواقع التواصل والسلة والبحث -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* إعدادات الألوان العامة (درجات الكحلي) */
+        :root {
+            --dark-navy: #0B192C;     /* كحلي غامق جداً */
+            --mid-navy: #1E3E62;      /* كحلي متوسط */
+            --light-navy: #000000;    /* كحلي فاتح/أزرق فولاذي */
+            --accent-blue: #008DDA;    /* أزرق سماوي للتفاعل */
+            --light-gray: #F5F7F8;     /* خلفية فاتحة مريحة */
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-gray);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- 1. الشريط العلوي (Top Bar) --- */
+        .top-bar {
+            background-color: var(--dark-navy);
+            color: var(--white);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .social-icons a {
+            color: var(--white);
+            margin-left: 15px;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+        .social-icons a:hover {
+            color: var(--accent-blue);
+        }
+
+        .top-left-widgets {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* سلة المشتريات */
+        .cart-icon {
+            color: var(--white);
+            text-decoration: none;
+            position: relative;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        .cart-icon:hover {
+            color: var(--accent-blue);
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background-color: var(--accent-blue);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* سلة / صندوق البحث */
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 5px 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .search-box input {
+            background: none;
+            border: none;
+            color: var(--white);
+            outline: none;
+            padding-left: 10px;
+            font-size: 0.9rem;
+        }
+        .search-box input::placeholder {
+            color: #ccc;
+        }
+        .search-box button {
+            background: none;
+            border: none;
+            color: var(--white);
+            cursor: pointer;
+        }
+        .search-box button:hover {
+            color: var(--accent-blue);
+        }
+
+        /* --- 2. شريط التنقل الرئيسي (Navbar) --- */
+        .navbar {
+            background-color: var(--mid-navy);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: var(--accent-blue);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* --- 3. القسم الرئيسي / البانر --- */
+        .hero {
+            background: linear-gradient(rgba(11, 25, 44, 0.8), rgba(30, 62, 98, 0.8)), url('https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=2070') no-repeat center center/cover;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 60px;
+        }
+
+        /* --- 4. قسم من نحن (About Us) --- */
+        .section-about {
+            padding: 60px 5%;
+            background-color: var(--white);
+        }
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        .about-text h2 {
+            color: var(--mid-navy);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .about-text h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-blue);
+            margin-top: 8px;
+        }
+        .about-text p {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        .about-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(11, 25, 44, 0.15);
+        }
+
+        /* --- 5. قسم اتصل بنا (Contact Us) --- */
+        .section-contact {
+            padding: 60px 5%;
+            background-color: var(--light-gray);
+        }
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--mid-navy);
+        }
+        .contact-container h2 {
+            color: var(--mid-navy);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--mid-navy);
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--accent-blue);
+        }
+        .submit-btn {
+            background-color: var(--mid-navy);
+            color: var(--white);
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: var(--dark-navy);
+        }
+
+        /* --- 6. التذييل (Footer) --- */
+        footer {
+            background-color: var(--dark-navy);
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. الشريط العلوي (Top Bar) -->
+    <div class="top-bar">
+        <!-- مواقع التواصل الاجتماعي -->
+        <div class="social-icons">
+            <a href="#" title="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" title="تويتر"><i class="fab fa-twitter"></i></a>
+            <a href="#" title="لينكد إن"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" title="انستغرام"><i class="fab fa-instagram"></i></a>
+        </div>
+        
+        <!-- أدوات البحث والسلة -->
+        <div class="top-left-widgets">
+            <!-- صندوق البحث -->
+            <div class="search-box">
+                <input type="text" placeholder="ابحث هنا...">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <!-- سلة المشتريات -->
+            <a href="#" class="cart-icon" title="سلة المشتريات">
+                <i class="fas fa-shopping-basket"></i>
+                <span class="cart-count">3</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- 2. شريط التنقل الرئيسي (Navbar) -->
+    <nav class="navbar">
+        <a href="#" class="logo">WEP<span>NET</span></a>
+        <ul class="nav-links">
+            <li><a href="#">الرئيسية</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#contact">اتصل بنا</a></li>
+        </ul>
+    </nav>
+
+    <!-- 3. القسم الرئيسي (Hero Section) -->
+    <header class="hero">
+        <h1>مرحباً بكم في WEPNET</h1>
+        <p>نحن نقدم أفضل الحلول الرقمية المتكاملة لتطوير أعمالكم</p>
+    </header>
+
+    <!-- 4. قسم من نحن (About Us) -->
+    <section class="section-about" id="about">
+        <div class="about-container">
+            <div class="about-text">
+                <h2>من نحن</h2>
+                <p>تعتبر شركة <strong>WEPNET</strong> من الشركات الرائدة في تقديم الخدمات التقنية وحلول الويب المبتكرة. نحن نهدف إلى تمكين الشركات والأفراد من بناء حضور رقمي قوي ومتميز يعكس هويتهم واحترافيتهم.</p>
+                <p>بفضل فريقنا المتخصص وشغفنا بالتطور، نعمل دائماً على تقديم جودة استثنائية تفوق توقعات عملائنا، معتمدين على أحدث التقنيات وأفضل الممارسات العالمية.</p>
+            </div>
+            <div class="about-image">
+                <!-- صورة تعبيرية من الإنترنت، يمكنك استبدال الرابط بصورتك الخاصة -->
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070" alt="فريق عمل ويب نت">
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. قسم اتصل بنا (Contact Us) -->
+    <section class="section-contact" id="contact">
+        <div class="contact-container">
+            <h2>اتصل بنا</h2>
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('تم إرسال رسالتك بنجاح! شكراً لتواصلك مع WEPNET.');">
+                <div class="form-group">
+                    <label for="name">الاسم الكامل</label>
+                    <input type="text" id="name" placeholder="أدخل اسمك الكريم" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" placeholder="name@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">نص الرسالة</label>
+                    <textarea id="message" rows="5" placeholder="اكتب استفسارك أو رسالتك هنا..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">إرسال الرسالة</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 6. التذييل (Footer) -->
+    <footer>
+        <p>&copy; 2026 جميع الحقوق محفوظة لشركة WEPNET.</p>
+    </footer>
+
+</body>
+</html>
+</body>
+</html>
